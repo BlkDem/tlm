@@ -1,0 +1,30 @@
+# TLM API (uvicorn) за nginx от FastPanel. /etc/systemd/system/tlm-api.service
+[Unit]
+Description=TLM API — translation with language detection
+After=network.target redis-server.service
+
+[Service]
+Type=simple
+User=fastuser
+Group=fastuser
+WorkingDirectory=/var/www/fastuser/data/tlm-api
+Environment=TLM_MODELS_DIR=/var/www/fastuser/data/tlm-api/models
+Environment=TLM_LID_MODEL=/var/www/fastuser/data/tlm-api/models/lid.176.ftz
+Environment=TLM_KEYS=/var/www/fastuser/data/tlm-api/config/keys.toml
+Environment=TLM_REDIS_URL=redis://127.0.0.1:6379/5
+Environment=TLM_MAX_LOADED=1
+Environment=TLM_THREADS=2
+ExecStart=/var/www/fastuser/data/tlm-api/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8790 --workers 1 --no-access-log --proxy-headers --forwarded-allow-ips 127.0.0.1 --timeout-keep-alive 5 --limit-concurrency 64
+Restart=on-failure
+RestartSec=5
+# NLLB ~0.7 ГБ + диакритика (XLM-RoBERTa Large) ~0.85 ГБ + fastText и Python: ~1.7–2.2 ГБ.
+# MemoryHigh — мягкая граница (ядро начнёт отбирать память), MemoryMax — жёсткая.
+MemoryHigh=2200M
+MemoryMax=2500M
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

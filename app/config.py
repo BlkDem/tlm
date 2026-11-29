@@ -66,7 +66,7 @@ def load() -> Settings:
         lid_model=_env("TLM_LID_MODEL", Path(svc.get("lid_model", ROOT / "models" / "lid.176.ftz"))),
         redis_url=_env("TLM_REDIS_URL", svc.get("redis_url", "redis://127.0.0.1:6379/5")),
         threads=_env("TLM_THREADS", int(svc.get("threads", 2))),
-        max_loaded=int(svc.get("max_loaded_models", 2)),
+        max_loaded=_env("TLM_MAX_LOADED", int(svc.get("max_loaded_models", 2))),
         max_chars=int(lim.get("max_chars", 2000)),
         max_texts=int(lim.get("max_texts", 16)),
         max_queue=int(lim.get("max_queue", 16)),
@@ -78,11 +78,15 @@ def load() -> Settings:
     acc = cfg.get("accents", {}).get("vi")
     if acc:
         p = Path(acc)
-        s.vi_accents = p if p.is_absolute() else s.models_dir / p
+        p = p if p.is_absolute() else s.models_dir / p
+        s.vi_accents = p if (p / "model.onnx").exists() else None
     for name, m in cfg.get("models", {}).items():
         path = Path(m.get("path", name))
+        full = path if path.is_absolute() else s.models_dir / path
+        if not (full / "model.bin").exists():
+            continue  # модели нет на этой машине — маршруты её пропустят
         s.models[name] = ModelSpec(
-            name=name, engine=m["engine"], path=str(path if path.is_absolute() else s.models_dir / path),
+            name=name, engine=m["engine"], path=str(full),
             sources=list(m.get("sources", [])), targets=list(m.get("targets", [])), beam=int(m.get("beam", 2)),
         )
     for pair, chains in cfg.get("routes", {}).items():

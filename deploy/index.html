@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLM API</title>
+<style>
+  :root { --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --code:#f3f4f6; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --fg:#e8eaed; --muted:#9aa0a6; --code:#1b1f27; --accent:#7aa2ff; } }
+  body { background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; margin:0; padding:32px 16px; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:28px; } p.sub { color:var(--muted); margin:0 0 24px; }
+  pre { background:var(--code); padding:12px 14px; border-radius:8px; overflow-x:auto; font-size:14px; }
+  a { color:var(--accent); } li { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TLM API</h1>
+  <p class="sub">Перевод текста с автоопределением языка · Translation with automatic language detection</p>
+  <pre>curl -s https://api.tlm.umolab.ru/v1/translate \
+  -H 'Content-Type: application/json' \
+  -d '{"text": "Đơn hàng của bạn đang được giao", "target": "ru"}'</pre>
+  <ul>
+    <li><a href="/docs">/docs</a> — документация и проверка запросов (OpenAPI)</li>
+    <li><code>POST /v1/translate</code> — перевод текста или пакета текстов; <code>source: "auto"</code> определяет язык сам</li>
+    <li><code>POST /v1/detect</code> — определить язык</li>
+    <li><a href="/v1/languages?ui=ru">/v1/languages</a> — поддерживаемые языки</li>
+    <li><a href="/v1/health">/v1/health</a> — состояние сервиса</li>
+  </ul>
+  <p class="sub">Без ключа — ограниченное число запросов в минуту с одного IP. Ключ передаётся в заголовке <code>X-API-Key</code>.</p>
+</main>
+</body>
+</html>

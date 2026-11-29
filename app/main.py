@@ -56,6 +56,8 @@ async def lifespan(app: FastAPI):
     S.slots = asyncio.Semaphore(1)
     for name in config_preload():
         await run_in_threadpool(S.router.engine, name)
+    # Модель диакритики тоже сразу: иначе первый вьетнамский текст без диакритики ждёт загрузку (~8 с).
+    await run_in_threadpool(S.router.accenter)
     log.info("tlm-api %s ready: %d models configured, %d keys", VERSION, len(S.settings.models), len(S.settings.keys))
     yield
 

@@ -1,0 +1,31 @@
+# TLM API: проксирование в uvicorn. /etc/nginx/fastpanel2-sites/fastuser/api.tlm.umolab.ru.includes
+# Этот файл FastPanel не перезаписывает. Корень сайта (/) — статическая страница index.html.
+
+location ^~ /v1/ {
+    limit_req zone=tlm_ip burst=20 nodelay;
+    limit_req_status 429;
+    limit_conn tlm_conn 10;
+    limit_conn_status 429;
+    client_max_body_size 32k;
+    client_body_timeout 10s;
+    send_timeout 30s;
+
+    proxy_pass http://127.0.0.1:8790;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 45s;
+
+    # GET /v1/translate?q=… содержит текст — в журнал nginx не пишем.
+    access_log off;
+}
+
+location = /docs {
+    limit_req zone=tlm_ip burst=10 nodelay;
+    proxy_pass http://127.0.0.1:8790;
+    proxy_set_header Host $host;
+}
