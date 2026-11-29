@@ -28,7 +28,11 @@ def protect(text: str) -> tuple[str, list[str]]:
 def restore(text: str, kept: list[str]) -> str:
     def repl(m: re.Match) -> str:
         i = int(m.group(1))
-        return kept[i - 1] if 0 < i <= len(kept) else m.group(0)
+        if not 0 < i <= len(kept):
+            return m.group(0)
+        # Модель иногда съедает пробел перед меткой: «посетите[1]» → «посетите https://…».
+        before = text[m.start() - 1] if m.start() > 0 else " "
+        return (" " if before.isalnum() else "") + kept[i - 1]
 
     out = MARK.sub(repl, text)
     # Если модель потеряла метку — допишем ссылку в конец, чтобы она не пропала.

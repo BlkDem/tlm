@@ -70,8 +70,8 @@ def ui_lang(accept_language: str | None, ui: str | None = None) -> str:
     return "en"
 
 
-def message(code: str, lang: str, **kw) -> str:
-    texts = MESSAGES.get(code, MESSAGES["invalid_request"])
+def message(error: str, lang: str, **kw) -> str:
+    texts = MESSAGES.get(error, MESSAGES["invalid_request"])
     return texts.get(lang, texts["en"]).format(**kw)
 
 

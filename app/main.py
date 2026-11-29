@@ -30,8 +30,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, code: str, headers: dict | None = None, **params):
-        self.status, self.code, self.headers, self.params = status, code, headers or {}, params
+    def __init__(self, status: int, error: str, headers: dict | None = None, **params):
+        self.status, self.code, self.headers, self.params = status, error, headers or {}, params
 
 
 class State:
