@@ -1,0 +1,12 @@
+# Модели — большие бинарники, собираются tools/ и копируются на сервер отдельно
+models/
+# Ключи API (хэши) — только на сервере
+config/keys.toml
+.env
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.watchdog.log

@@ -1,0 +1,510 @@
+{
+ "af": {
+  "en": "Afrikaans",
+  "ru": "африкаанс",
+  "vi": "Tiếng Hà Lan (Nam Phi)"
+ },
+ "am": {
+  "en": "Amharic",
+  "ru": "амхарский",
+  "vi": "Tiếng Amharic"
+ },
+ "ar": {
+  "en": "Arabic",
+  "ru": "арабский",
+  "vi": "Tiếng Ả Rập"
+ },
+ "ast": {
+  "en": "Asturian",
+  "ru": "астурийский",
+  "vi": "Tiếng Asturias"
+ },
+ "az": {
+  "en": "Azerbaijani",
+  "ru": "азербайджанский",
+  "vi": "Tiếng Azerbaijan"
+ },
+ "ba": {
+  "en": "Bashkir",
+  "ru": "башкирский",
+  "vi": "Tiếng Bashkir"
+ },
+ "be": {
+  "en": "Belarusian",
+  "ru": "белорусский",
+  "vi": "Tiếng Belarus"
+ },
+ "bg": {
+  "en": "Bulgarian",
+  "ru": "болгарский",
+  "vi": "Tiếng Bulgaria"
+ },
+ "bn": {
+  "en": "Bangla",
+  "ru": "бенгальский",
+  "vi": "Tiếng Bangla"
+ },
+ "br": {
+  "en": "Breton",
+  "ru": "бретонский",
+  "vi": "Tiếng Breton"
+ },
+ "bs": {
+  "en": "Bosnian",
+  "ru": "боснийский",
+  "vi": "Tiếng Bosnia"
+ },
+ "ca": {
+  "en": "Catalan",
+  "ru": "каталанский",
+  "vi": "Tiếng Catalan"
+ },
+ "ceb": {
+  "en": "Cebuano",
+  "ru": "себуано",
+  "vi": "Tiếng Cebuano"
+ },
+ "cs": {
+  "en": "Czech",
+  "ru": "чешский",
+  "vi": "Tiếng Séc"
+ },
+ "cy": {
+  "en": "Welsh",
+  "ru": "валлийский",
+  "vi": "Tiếng Wales"
+ },
+ "da": {
+  "en": "Danish",
+  "ru": "датский",
+  "vi": "Tiếng Đan Mạch"
+ },
+ "de": {
+  "en": "German",
+  "ru": "немецкий",
+  "vi": "Tiếng Đức"
+ },
+ "el": {
+  "en": "Greek",
+  "ru": "греческий",
+  "vi": "Tiếng Hy Lạp"
+ },
+ "en": {
+  "en": "English",
+  "ru": "английский",
+  "vi": "Tiếng Anh"
+ },
+ "es": {
+  "en": "Spanish",
+  "ru": "испанский",
+  "vi": "Tiếng Tây Ban Nha"
+ },
+ "et": {
+  "en": "Estonian",
+  "ru": "эстонский",
+  "vi": "Tiếng Estonia"
+ },
+ "fa": {
+  "en": "Persian",
+  "ru": "персидский",
+  "vi": "Tiếng Ba Tư"
+ },
+ "ff": {
+  "en": "Fula",
+  "ru": "фулах",
+  "vi": "Tiếng Fulah"
+ },
+ "fi": {
+  "en": "Finnish",
+  "ru": "финский",
+  "vi": "Tiếng Phần Lan"
+ },
+ "fr": {
+  "en": "French",
+  "ru": "французский",
+  "vi": "Tiếng Pháp"
+ },
+ "fy": {
+  "en": "Western Frisian",
+  "ru": "западнофризский",
+  "vi": "Tiếng Frisia"
+ },
+ "ga": {
+  "en": "Irish",
+  "ru": "ирландский",
+  "vi": "Tiếng Ireland"
+ },
+ "gd": {
+  "en": "Scottish Gaelic",
+  "ru": "гэльский",
+  "vi": "Tiếng Gael Scotland"
+ },
+ "gl": {
+  "en": "Galician",
+  "ru": "галисийский",
+  "vi": "Tiếng Galician"
+ },
+ "gu": {
+  "en": "Gujarati",
+  "ru": "гуджарати",
+  "vi": "Tiếng Gujarati"
+ },
+ "ha": {
+  "en": "Hausa",
+  "ru": "хауса",
+  "vi": "Tiếng Hausa"
+ },
+ "he": {
+  "en": "Hebrew",
+  "ru": "иврит",
+  "vi": "Tiếng Do Thái"
+ },
+ "hi": {
+  "en": "Hindi",
+  "ru": "хинди",
+  "vi": "Tiếng Hindi"
+ },
+ "hr": {
+  "en": "Croatian",
+  "ru": "хорватский",
+  "vi": "Tiếng Croatia"
+ },
+ "ht": {
+  "en": "Haitian Creole",
+  "ru": "гаитянский",
+  "vi": "Tiếng Haiti"
+ },
+ "hu": {
+  "en": "Hungarian",
+  "ru": "венгерский",
+  "vi": "Tiếng Hungary"
+ },
+ "hy": {
+  "en": "Armenian",
+  "ru": "армянский",
+  "vi": "Tiếng Armenia"
+ },
+ "id": {
+  "en": "Indonesian",
+  "ru": "индонезийский",
+  "vi": "Tiếng Indonesia"
+ },
+ "ig": {
+  "en": "Igbo",
+  "ru": "игбо",
+  "vi": "Tiếng Igbo"
+ },
+ "ilo": {
+  "en": "Iloko",
+  "ru": "илоко",
+  "vi": "Tiếng Iloko"
+ },
+ "is": {
+  "en": "Icelandic",
+  "ru": "исландский",
+  "vi": "Tiếng Iceland"
+ },
+ "it": {
+  "en": "Italian",
+  "ru": "итальянский",
+  "vi": "Tiếng Ý"
+ },
+ "ja": {
+  "en": "Japanese",
+  "ru": "японский",
+  "vi": "Tiếng Nhật"
+ },
+ "jv": {
+  "en": "Javanese",
+  "ru": "яванский",
+  "vi": "Tiếng Java"
+ },
+ "ka": {
+  "en": "Georgian",
+  "ru": "грузинский",
+  "vi": "Tiếng Georgia"
+ },
+ "kk": {
+  "en": "Kazakh",
+  "ru": "казахский",
+  "vi": "Tiếng Kazakh"
+ },
+ "km": {
+  "en": "Khmer",
+  "ru": "кхмерский",
+  "vi": "Tiếng Khmer"
+ },
+ "kn": {
+  "en": "Kannada",
+  "ru": "каннада",
+  "vi": "Tiếng Kannada"
+ },
+ "ko": {
+  "en": "Korean",
+  "ru": "корейский",
+  "vi": "Tiếng Hàn"
+ },
+ "ky": {
+  "en": "Kyrgyz",
+  "ru": "киргизский",
+  "vi": "Tiếng Kyrgyz"
+ },
+ "lb": {
+  "en": "Luxembourgish",
+  "ru": "люксембургский",
+  "vi": "Tiếng Luxembourg"
+ },
+ "lg": {
+  "en": "Ganda",
+  "ru": "ганда",
+  "vi": "Tiếng Ganda"
+ },
+ "ln": {
+  "en": "Lingala",
+  "ru": "лингала",
+  "vi": "Tiếng Lingala"
+ },
+ "lo": {
+  "en": "Lao",
+  "ru": "лаосский",
+  "vi": "Tiếng Lào"
+ },
+ "lt": {
+  "en": "Lithuanian",
+  "ru": "литовский",
+  "vi": "Tiếng Litva"
+ },
+ "lv": {
+  "en": "Latvian",
+  "ru": "латышский",
+  "vi": "Tiếng Latvia"
+ },
+ "mg": {
+  "en": "Malagasy",
+  "ru": "малагасийский",
+  "vi": "Tiếng Malagasy"
+ },
+ "mk": {
+  "en": "Macedonian",
+  "ru": "македонский",
+  "vi": "Tiếng Macedonia"
+ },
+ "ml": {
+  "en": "Malayalam",
+  "ru": "малаялам",
+  "vi": "Tiếng Malayalam"
+ },
+ "mn": {
+  "en": "Mongolian",
+  "ru": "монгольский",
+  "vi": "Tiếng Mông Cổ"
+ },
+ "mr": {
+  "en": "Marathi",
+  "ru": "маратхи",
+  "vi": "Tiếng Marathi"
+ },
+ "ms": {
+  "en": "Malay",
+  "ru": "малайский",
+  "vi": "Tiếng Mã Lai"
+ },
+ "my": {
+  "en": "Burmese",
+  "ru": "бирманский",
+  "vi": "Tiếng Miến Điện"
+ },
+ "ne": {
+  "en": "Nepali",
+  "ru": "непальский",
+  "vi": "Tiếng Nepal"
+ },
+ "nl": {
+  "en": "Dutch",
+  "ru": "нидерландский",
+  "vi": "Tiếng Hà Lan"
+ },
+ "no": {
+  "en": "Norwegian",
+  "ru": "норвежский",
+  "vi": "Tiếng Na Uy"
+ },
+ "ns": {
+  "en": "ns"
+ },
+ "oc": {
+  "en": "Occitan",
+  "ru": "окситанский",
+  "vi": "Tiếng Occitan"
+ },
+ "or": {
+  "en": "Odia",
+  "ru": "ория",
+  "vi": "Tiếng Odia"
+ },
+ "pa": {
+  "en": "Punjabi",
+  "ru": "панджаби",
+  "vi": "Tiếng Punjab"
+ },
+ "pl": {
+  "en": "Polish",
+  "ru": "польский",
+  "vi": "Tiếng Ba Lan"
+ },
+ "ps": {
+  "en": "Pashto",
+  "ru": "пушту",
+  "vi": "Tiếng Pashto"
+ },
+ "pt": {
+  "en": "Portuguese",
+  "ru": "португальский",
+  "vi": "Tiếng Bồ Đào Nha"
+ },
+ "ro": {
+  "en": "Romanian",
+  "ru": "румынский",
+  "vi": "Tiếng Romania"
+ },
+ "ru": {
+  "en": "Russian",
+  "ru": "русский",
+  "vi": "Tiếng Nga"
+ },
+ "sd": {
+  "en": "Sindhi",
+  "ru": "синдхи",
+  "vi": "Tiếng Sindhi"
+ },
+ "si": {
+  "en": "Sinhala",
+  "ru": "сингальский",
+  "vi": "Tiếng Sinhala"
+ },
+ "sk": {
+  "en": "Slovak",
+  "ru": "словацкий",
+  "vi": "Tiếng Slovak"
+ },
+ "sl": {
+  "en": "Slovenian",
+  "ru": "словенский",
+  "vi": "Tiếng Slovenia"
+ },
+ "so": {
+  "en": "Somali",
+  "ru": "сомали",
+  "vi": "Tiếng Somali"
+ },
+ "sq": {
+  "en": "Albanian",
+  "ru": "албанский",
+  "vi": "Tiếng Albania"
+ },
+ "sr": {
+  "en": "Serbian",
+  "ru": "сербский",
+  "vi": "Tiếng Serbia"
+ },
+ "ss": {
+  "en": "Swati",
+  "ru": "свази",
+  "vi": "Tiếng Swati"
+ },
+ "su": {
+  "en": "Sundanese",
+  "ru": "сунданский",
+  "vi": "Tiếng Sunda"
+ },
+ "sv": {
+  "en": "Swedish",
+  "ru": "шведский",
+  "vi": "Tiếng Thụy Điển"
+ },
+ "sw": {
+  "en": "Swahili",
+  "ru": "суахили",
+  "vi": "Tiếng Swahili"
+ },
+ "ta": {
+  "en": "Tamil",
+  "ru": "тамильский",
+  "vi": "Tiếng Tamil"
+ },
+ "tg": {
+  "en": "Tajik",
+  "ru": "таджикский",
+  "vi": "Tiếng Tajik"
+ },
+ "th": {
+  "en": "Thai",
+  "ru": "тайский",
+  "vi": "Tiếng Thái"
+ },
+ "tl": {
+  "en": "Tagalog",
+  "ru": "тагалог",
+  "vi": "Tiếng Tagalog"
+ },
+ "tn": {
+  "en": "Tswana",
+  "ru": "тсвана",
+  "vi": "Tiếng Tswana"
+ },
+ "tr": {
+  "en": "Turkish",
+  "ru": "турецкий",
+  "vi": "Tiếng Thổ Nhĩ Kỳ"
+ },
+ "uk": {
+  "en": "Ukrainian",
+  "ru": "украинский",
+  "vi": "Tiếng Ukraina"
+ },
+ "ur": {
+  "en": "Urdu",
+  "ru": "урду",
+  "vi": "Tiếng Urdu"
+ },
+ "uz": {
+  "en": "Uzbek",
+  "ru": "узбекский",
+  "vi": "Tiếng Uzbek"
+ },
+ "vi": {
+  "en": "Vietnamese",
+  "ru": "вьетнамский",
+  "vi": "Tiếng Việt"
+ },
+ "wo": {
+  "en": "Wolof",
+  "ru": "волоф",
+  "vi": "Tiếng Wolof"
+ },
+ "xh": {
+  "en": "Xhosa",
+  "ru": "коса",
+  "vi": "Tiếng Xhosa"
+ },
+ "yi": {
+  "en": "Yiddish",
+  "ru": "идиш",
+  "vi": "Tiếng Yiddish"
+ },
+ "yo": {
+  "en": "Yoruba",
+  "ru": "йоруба",
+  "vi": "Tiếng Yoruba"
+ },
+ "zh": {
+  "en": "Chinese",
+  "ru": "китайский",
+  "vi": "Tiếng Trung"
+ },
+ "zu": {
+  "en": "Zulu",
+  "ru": "зулу",
+  "vi": "Tiếng Zulu"
+ }
+}

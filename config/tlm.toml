@@ -1,0 +1,37 @@
+# TLM API — настройки. Переменные окружения TLM_* перекрывают значения отсюда.
+
+[service]
+models_dir = "models"            # относительно корня проекта или абсолютный путь (TLM_MODELS_DIR)
+lid_model = "models/lid.176.ftz"
+redis_url = "redis://127.0.0.1:6379/5"
+threads = 2                      # потоков CPU на один перевод
+max_loaded_models = 2            # сколько моделей перевода держать в памяти одновременно
+cache_ttl_seconds = 604800       # кэш переводов в Redis — неделя
+trusted_proxies = ["127.0.0.1", "::1"]
+
+[limits]
+anonymous_rpm = 20               # запросов в минуту с одного IP без ключа (TLM_ANON_RPM)
+max_chars = 2000                 # длина одного текста
+max_texts = 16                   # текстов в одном запросе (каждый считается за запрос в RPM)
+max_queue = 16                   # сколько переводов может ждать очереди; дальше — 503
+queue_timeout_seconds = 20
+
+# Модели перевода (CTranslate2 int8). engine: nllb | m2m100 | marian.
+[models.nllb-600m]
+engine = "nllb"
+path = "nllb-200-distilled-600M"   # facebook/nllb-200-distilled-600M, CC-BY-NC-4.0 (некоммерческое использование)
+beam = 2
+
+[models.m2m100-418m]
+engine = "m2m100"
+path = "m2m100_418M"               # facebook/m2m100_418M, MIT — запасная
+beam = 2
+
+# Маршруты: пара → цепочки моделей по порядку предпочтения ("a>b" — через английский).
+# Ключи: "vi-ru", "*-ru", "vi-*", "*-*".
+[routes]
+"*-*" = ["nllb-600m", "m2m100-418m"]
+
+# Восстановление диакритики перед переводом (вьетнамский без диакритики).
+[accents]
+vi = "vi-accents"
