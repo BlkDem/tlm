@@ -18,9 +18,10 @@ ExecStart=/var/www/fastuser/data/tlm-api/venv/bin/uvicorn app.main:app --host 12
 Restart=on-failure
 RestartSec=5
 # NLLB ~0.7 ГБ + диакритика (XLM-RoBERTa Large) ~0.85 ГБ + fastText и Python: ~1.7–2.2 ГБ.
-# MemoryHigh — мягкая граница (ядро начнёт отбирать память), MemoryMax — жёсткая.
-MemoryHigh=2200M
-MemoryMax=2500M
+# Модели не должны уходить в swap: после простоя первый перевод поднимал их с диска 20+ секунд.
+# Поэтому без MemoryHigh (он заставлял ядро вытеснять модели) и без swap; MemoryMax — жёсткий потолок.
+MemorySwapMax=0
+MemoryMax=2600M
 Nice=10
 NoNewPrivileges=true
 PrivateTmp=true
