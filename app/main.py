@@ -15,7 +15,8 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
@@ -74,7 +75,7 @@ app = FastAPI(
     title="TLM API",
     version=VERSION,
     summary="Перевод текста с автоопределением языка",
-    docs_url="/docs",
+    docs_url=None,  # свои /v1/docs и /v1/redoc ниже — с закреплёнными версиями скриптов
     redoc_url=None,
     openapi_url="/v1/openapi.json",
     lifespan=lifespan,
@@ -329,11 +330,50 @@ async def health():
     }
 
 
+# ---------------------------------------------------------------- документация
+
+OPENAPI_URL = "/v1/openapi.json"
+SWAGGER_UI = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14"
+REDOC_JS = "https://cdn.jsdelivr.net/npm/redoc@2.1.5/bundles/redoc.standalone.js"
+
+
+@app.get("/v1/docs", include_in_schema=False)
+async def swagger_ui():
+    return get_swagger_ui_html(
+        openapi_url=OPENAPI_URL, title="TLM API — Swagger",
+        swagger_js_url=f"{SWAGGER_UI}/swagger-ui-bundle.js", swagger_css_url=f"{SWAGGER_UI}/swagger-ui.css",
+        swagger_ui_parameters={"defaultModelsExpandDepth": 0, "tryItOutEnabled": True, "displayRequestDuration": True},
+    )
+
+
+@app.get("/v1/redoc", include_in_schema=False)
+async def redoc():
+    return get_redoc_html(openapi_url=OPENAPI_URL, title="TLM API — ReDoc", redoc_js_url=REDOC_JS)
+
+
+@app.get("/docs", include_in_schema=False)
+@app.get("/swagger", include_in_schema=False)
+async def docs_redirect():
+    return RedirectResponse("/v1/docs", status_code=308)
+
+
+@app.get("/redoc", include_in_schema=False)
+async def redoc_redirect():
+    return RedirectResponse("/v1/redoc", status_code=308)
+
+
+@app.get("/openapi.json", include_in_schema=False)
+async def openapi_redirect():
+    return RedirectResponse(OPENAPI_URL, status_code=308)
+
+
 @app.get("/", include_in_schema=False)
 async def root():
     return {
         "name": "TLM API",
         "version": VERSION,
-        "docs": "/docs",
+        "docs": "/v1/docs",
+        "redoc": "/v1/redoc",
+        "openapi": OPENAPI_URL,
         "endpoints": ["/v1/translate", "/v1/detect", "/v1/languages", "/v1/health"],
     }

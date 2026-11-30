@@ -16,7 +16,9 @@
 | POST/GET | `/v1/detect` | только определить язык (с кандидатами) |
 | GET | `/v1/languages?ui=ru` | языки; названия на `ui` или `Accept-Language` (en, ru, vi) |
 | GET | `/v1/health` | состояние, загруженные модели, очередь |
-| GET | `/docs` | OpenAPI / проверка запросов |
+| GET | `/v1/docs` | Swagger UI: документация и проверка запросов (`/docs`, `/swagger` — перенаправляют сюда) |
+| GET | `/v1/redoc` | то же в ReDoc (`/redoc`) |
+| GET | `/v1/openapi.json` | схема OpenAPI 3 (`/openapi.json`) |
 
 Ответ перевода:
 

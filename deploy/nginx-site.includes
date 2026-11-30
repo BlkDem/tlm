@@ -24,7 +24,8 @@ location ^~ /v1/ {
     access_log off;
 }
 
-location = /docs {
+# Короткие адреса документации — перенаправления на /v1/docs, /v1/redoc, /v1/openapi.json.
+location ~ ^/(docs|swagger|redoc|openapi\.json)$ {
     limit_req zone=tlm_ip burst=10 nodelay;
     proxy_pass http://127.0.0.1:8790;
     proxy_set_header Host $host;

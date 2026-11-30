@@ -86,3 +86,13 @@ def test_languages_and_health(client):
     assert {"code": "vi", "name": "вьетнамский"} in langs["sources"]
     h = client.get("/v1/health").json()
     assert h["status"] == "ok" and "nllb-600m" in h["models_loaded"]
+
+
+def test_docs_routes(client):
+    assert client.get("/v1/openapi.json").json()["info"]["title"] == "TLM API"
+    for path in ("/v1/docs", "/v1/redoc"):
+        r = client.get(path)
+        assert r.status_code == 200 and "/v1/openapi.json" in r.text
+    for short, target in (("/docs", "/v1/docs"), ("/swagger", "/v1/docs"), ("/redoc", "/v1/redoc"), ("/openapi.json", "/v1/openapi.json")):
+        r = client.get(short, follow_redirects=False)
+        assert r.status_code == 308 and r.headers["location"] == target
